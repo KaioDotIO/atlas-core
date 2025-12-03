@@ -1,0 +1,32 @@
+services:
+  # Banco de Dados
+  postgres:
+    image: postgres:15-alpine
+    container_name: poc_postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: clean_arch_db
+    ports:
+      - '5433:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - poc-network
+
+  # Mensageria (Já deixando pronto)
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: poc_rabbitmq
+    ports:
+      - '5672:5672'   # Porta padrão do protocolo AMQP
+      - '15672:15672' # Porta do Dashboard Web (Login: guest/guest)
+    networks:
+      - poc-network
+
+volumes:
+  postgres_data:
+
+networks:
+  poc-network:
+    driver: bridge
